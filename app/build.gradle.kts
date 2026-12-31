@@ -175,7 +175,7 @@ android {
       // The island matches the exact package name, so no suffix for vivo builds.
       applicationIdSuffix = if (vivoIslandPackage == null) ".debug" else null
       isDebuggable = true
-      signingConfig = signingConfigs.getByName("debug")
+      signingConfig = signingConfigs.getByName("persistentDebug")
       buildConfigField("String", "ARCHITECTURE", "\"debug\"")
     }
   }
