@@ -90,20 +90,21 @@ jobs:
         chmod +x gradlew
         ./gradlew assembleUniversalGmsRelease
 
-    - name: Build Debug APK (fork PR fallback without signing)
+    - name: Prepare Persistent Debug Keystore
       if: ${{ env.KEYSTORE_BASE64 == '' }}
       env:
-        KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        PERSISTENT_DEBUG_KEYSTORE_BASE64: ${{ secrets.PERSISTENT_DEBUG_KEYSTORE_BASE64 }}
       run: |
-        mkdir -p "$HOME/.android"
-        keytool -genkeypair \
-          -keystore "$HOME/.android/debug.keystore" \
-          -storepass android \
-          -alias androiddebugkey \
-          -keypass android \
-          -dname "CN=Android Debug,O=Android,C=US" \
-          -keyalg RSA \
-          -validity 10000
+        if [ -z "$PERSISTENT_DEBUG_KEYSTORE_BASE64" ]; then
+          echo "::error::Missing PERSISTENT_DEBUG_KEYSTORE_BASE64 repository secret. Add the persistent debug keystore before running CI."
+          exit 1
+        fi
+        echo "$PERSISTENT_DEBUG_KEYSTORE_BASE64" | base64 --decode > app/persistent-debug.keystore
+        test -s app/persistent-debug.keystore
+
+    - name: Build Debug APK with Persistent Signature
+      if: ${{ env.KEYSTORE_BASE64 == '' }}
+      run: |
         chmod +x gradlew
         ./gradlew assembleUniversalFossDebug
 
