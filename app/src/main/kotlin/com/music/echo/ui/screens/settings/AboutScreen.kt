@@ -347,7 +347,7 @@ private fun AboutAppCard() {
       color = MaterialTheme.colorScheme.onSurface,
     )
     Text(
-      text = "Based on Echo Music",
+      text = "Based on Echo Music by Aditya, GPL-3.0",
       style = MaterialTheme.typography.bodySmall,
       color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
