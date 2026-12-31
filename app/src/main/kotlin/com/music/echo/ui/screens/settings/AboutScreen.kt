@@ -336,14 +336,14 @@ private fun AboutAppCard() {
 
     Text(
       text = if (rotation <= 90f) "Vicky Beats" else "Developed by Aditya",
+      style = MaterialTheme.typography.titleLarge,
+      fontWeight = FontWeight.Bold,
+      color = MaterialTheme.colorScheme.onSurface,
+    )
     Text(
       text = "Based on Echo Music",
       style = MaterialTheme.typography.bodySmall,
       color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-      style = MaterialTheme.typography.titleLarge,
-      fontWeight = FontWeight.Bold,
-      color = MaterialTheme.colorScheme.onSurface,
     )
     Row(
       horizontalArrangement = Arrangement.spacedBy(6.dp),
