@@ -48,6 +48,8 @@ Translations are managed with [Weblate](https://hosted.weblate.org/engage/echo-m
 
 ## Overview
 
+**Vicky Beats** is based on **Echo Music**. Original Echo Music attribution and the GPL-3.0 license are retained.
+
 
 Echo Music delivers a seamless, premium listening experience by leveraging YouTube Music's vast library — without the ads. It adds powerful extras including offline downloads, real-time synchronized lyrics, and environment-aware music recognition.
 
