@@ -129,7 +129,7 @@ android {
 
   signingConfigs {
     create("persistentDebug") {
-      storeFile = file("persistent-debug.keystore")
+      storeFile = rootProject.file("keystore/persistent-debug.keystore")
       storePassword = "android"
       keyAlias = "androiddebugkey"
       keyPassword = "android"
