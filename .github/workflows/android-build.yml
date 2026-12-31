@@ -33,6 +33,11 @@ jobs:
         yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
         $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install "ndk;28.2.13676358" || true
 
+    - name: Generate Vicky Beats launcher icons
+      run: |
+        python3 -m pip install --user Pillow
+        python3 scripts/generate_vicky_beats_icons.py
+
     - name: Cache Robolectric Android Runtime
       uses: actions/cache@v6
       with:
@@ -105,5 +110,5 @@ jobs:
     - name: Upload Universal APK
       uses: actions/upload-artifact@v7
       with:
-        name: Echo-Music-Universal-APK
+        name: Vicky-Beats-APK
         path: app/build/outputs/apk/**/*.apk
